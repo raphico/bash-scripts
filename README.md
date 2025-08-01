@@ -1,11 +1,32 @@
 # Bash scripts collection
 
-A collection of reusable, production-ready, and fun bash scripts for automation, development, system admins, and Devops
+A collection of reusable, production-ready, and fun Bash scripts for automation, development, system admins, and Devops
 
 ## Getting started
+
+1. Clone the repository
 
 ```bash
 git clone git@github.com:raphico/bash-scripts.git
 cd bash-scripts
-chmod +x **/*.sh
 ```
+
+2. Run the setup script to make all files executable
+
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+## Note
+
+To make globally linked scripts work ensure `~/bin` is in your `PATH`
+
+```bash
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+## License
+
+Licensed under the MIT License. Check the [LICENSE](./LICENSE) file for details.
