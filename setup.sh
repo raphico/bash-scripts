@@ -6,13 +6,10 @@ set -euo pipefail
 
 SCRIPT_NAME=$(basename $0)
 BIN_DIR="${HOME}/bin"
-
-# --dry-run: preview actions without making changes
 DRY_RUN=false
-
-# --interactive: allow the user to pick which files to symlink
 INTERACTIVE=false
 
+# ------------------- Argument Parsing -------------------
 for arg in "$@"; do
     case "$arg" in
         --dry-run)
@@ -22,17 +19,18 @@ for arg in "$@"; do
             INTERACTIVE=true
             ;;
         --help)
-            echo "Usage: $0 [--dry-run] [--interactive]"
+            echo "Usage: ${SCRIPT_NAME} [--dry-run] [--interactive]"
             exit 0
             ;;
         *)
             echo "Unknown option: ${arg}"
-            echo "Usage: $0 [--dry-run] [--interactive]"
+            echo "Usage: ${SCRIPT_NAME} [--dry-run] [--interactive]"
             exit 1
             ;;
     esac
 done
 
+# ------------------- Set Executable -------------------
 echo "setting executable permissions on all .sh files..."
 
 # make all .sh files executable (excluding the setup file)
@@ -41,9 +39,9 @@ find . -type f -name "*.sh" ! -name "$SCRIPT_NAME" | while read -r script; do
     $DRY_RUN || chmod +x "$script"
 done
 
+# ------------------- Symlinking -------------------
 add_symlink() {
-    find . -type f -name "*.sh" ! -name "$SCRIPT_NAME" | while read -r script; do
-        local script_name
+    for script in $(find . -type f -name "*.sh" ! -name "$SCRIPT_NAME"); do
         script_name=$(basename "$script")
 
         if $INTERACTIVE; then
@@ -56,11 +54,12 @@ add_symlink() {
     done
 }
 
+# ------------------- Prompt for Symlinks -------------------
 while true; do
     read -p "Do you want to symlink scripts to ${BIN_DIR}? (y/n): " confirm
     case "${confirm}" in
         [Yy]|[Yy][Ee][Ss])
-            mkdir -p "$BIN_DIR"
+            $DRY_RUN || mkdir -p "$BIN_DIR"
             add_symlink
             break
             ;;

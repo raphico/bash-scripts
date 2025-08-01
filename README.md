@@ -22,9 +22,18 @@ chmod +x setup.sh
 
 To make globally linked scripts work ensure `~/bin` is in your `PATH`
 
+1. For bash
+
 ```bash
 echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
+```
+
+2. For zsh
+
+```zsh
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
 ```
 
 ## License
