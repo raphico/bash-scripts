@@ -2,6 +2,12 @@
 
 A collection of reusable, production-ready, and fun Bash scripts for automation, development, system admins, and Devops
 
+## Scripts
+
+| Category  | Script Idea  | Description               |
+| --------- | ------------ | ------------------------- |
+| ✅ System | `cleanup.sh` | Frees up system resources |
+
 ## Getting started
 
 1. Clone the repository
